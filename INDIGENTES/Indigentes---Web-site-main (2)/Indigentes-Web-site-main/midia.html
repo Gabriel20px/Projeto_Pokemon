@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/style/midia.css">
+    <title>BAND - indigentes</title>
+    <style> 
+        @font-face {
+        font-family: fonte1;
+        src: url(assets/font/XXII\ Ultimate-Black-Metal.ttf);
+        }
+        @font-face {
+        font-family: fonte2;
+        src: url(assets/font/Seagram\ tfb.ttf);
+        }
+        @font-face {
+        font-family: fonte3;
+        src: url(/assets/font/Kenyan\ Coffee\ Rg.otf);
+        }
+        @font-face {
+        font-family: fonte4;
+        src: url(assets/font/KenyanCoffeeRg.otf);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <header>
+            <div class="header_content"> 
+            <ul class="options">
+                <li class="HOME"><a href="index.html"><h2>HOME</h2></a></li>
+                <li class="BAND"><a href="band.html"><h2>BAND</h2></a></li>
+                <li class="MIDIA"><a href="midia.html"><h2>MIDIA</h2></a></li>
+                <li><a href="https://www.instagram.com/indigentesband/">
+                    <img src="assets/img/icons8-instagram-50.png" alt="instagram" class="png_insta">
+                </a></li>
+            </ul>
+            </div>
+        </header>
+    <div class="title">
+        <h1> Midia </h1>
+    </div>
+    </div>
+    <div class="gallery">
+        <div class="gallery-item">
+            <img src="assets/img/foto1.jpg" alt="image1">
+        </div>
+        <div class="gallery-item">
+            <img src="assets/img/foto2.jpg" alt="image2">
+        </div>
+        <div class="gallery-item">
+            <img src="assets/img/foto3.jpg" alt="image3">
+        </div>
+        <div class="gallery-item">
+            <img src="assets/img/foto4.jpg" alt="image4">
+        </div>
+        <div class="gallery-item">
+            <img src="assets/img/foto5.jpg" alt="image5">
+        </div>
+        <div class="gallery-item">
+            <img src="assets/img/foto6.jpg" alt="image6">
+        </div>
+    </div>
+    <footer>
+        <div class="footer">
+            <p class="direito">@ COPY RIGHT - INDIGENTES</p>
+            <p>contato: +55 61 996855489</p>
+            <p>band.indigentes@gmail.com</p>
+            <p class="name_band">I N D I G E N T E S</p>
+        </div>
+    </footer>
+    
+    <script>
+    const elementos = document.querySelectorAll('.gallery-item img');
+
+    const options = {
+    root: null, // Utiliza a viewport como o "container"
+    threshold: 0.5 // O elemento precisa estar 50% visível
+    };
+
+    const callback = (entradas, observer) => {
+    entradas.forEach(entrada => {
+        if (entrada.isIntersecting) {
+        entrada.target.classList.add('visivel');
+        } else {
+        entrada.target.classList.remove('visivel');
+        }
+    });
+    };
+
+    const observer = new IntersectionObserver(callback, options);
+
+    elementos.forEach(elemento => {
+    observer.observe(elemento);
+    });
+
+    </script>
+</body>
+</html>
